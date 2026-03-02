@@ -5,9 +5,7 @@ const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
-const adapter = new PrismaBetterSqlite3({
-  url: 'dev.db'
-});
+const adapter = new PrismaBetterSqlite3({ url: 'dev.db' });
 
 export const prisma = globalForPrisma.prisma ?? new PrismaClient({ adapter });
 

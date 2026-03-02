@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useRouter, useParams } from 'next/navigation';
+import Image from 'next/image';
 import { useAuth } from '@/lib/auth';
 
 interface Track {
@@ -292,7 +293,7 @@ export default function RoomPage() {
             </p>
             {room?.currentTrack && (
               <div className="flex items-center space-x-3">
-                <img src={room.currentTrack.thumbnail} alt={room.currentTrack.title} className="w-12 h-12 rounded-lg" />
+                <Image src={room.currentTrack.thumbnail} alt={room.currentTrack.title} width={48} height={48} className="w-12 h-12 rounded-lg" />
                 <div>
                   <p className="text-white font-medium">Now Playing:</p>
                   <p className="text-gray-300 text-sm">{room.currentTrack.title}</p>
@@ -372,9 +373,11 @@ export default function RoomPage() {
             {/* Current Playing */}
             <div className="bg-gray-800 rounded-xl p-6">
               <div className="flex items-center space-x-6 mb-6">
-                <img 
+                <Image 
                   src={room?.currentTrack?.thumbnail || 'https://img.youtube.com/vi/jfKfPfyJRdk/mqdefault.jpg'} 
                   alt={room?.currentTrack?.title || 'No track playing'}
+                  width={128}
+                  height={128}
                   className="w-32 h-32 rounded-lg shadow-lg"
                 />
                 <div className="flex-1">
@@ -495,7 +498,7 @@ export default function RoomPage() {
                   <h3 className="font-semibold mb-3">Search Results</h3>
                   {searchResults.map((track) => (
                     <div key={track.id || track.videoId} className="flex items-center space-x-4 p-3 bg-gray-700 rounded-lg hover:bg-gray-650 transition-colors">
-                      <img src={track.thumbnail} alt={track.title} className="w-16 h-16 rounded" />
+                      <Image src={track.thumbnail} alt={track.title} width={64} height={64} className="w-16 h-16 rounded" />
                       <div className="flex-1">
                         <p className="font-medium">{track.title}</p>
                         <p className="text-sm text-gray-400">{track.artist} • {formatDuration(track.duration || 0)}</p>
@@ -524,7 +527,7 @@ export default function RoomPage() {
                 {room.queue.map((track, index) => (
                   <div key={track.id} className="flex items-center space-x-3 p-3 bg-gray-700 rounded-lg hover:bg-gray-650 transition-colors group">
                     <span className="text-gray-400 w-6">{index + 1}</span>
-                    <img src={track.thumbnail} alt={track.title} className="w-12 h-12 rounded" />
+                    <Image src={track.thumbnail} alt={track.title} width={48} height={48} className="w-12 h-12 rounded" />
                     <div className="flex-1 min-w-0">
                       <p className="font-medium text-sm truncate">{track.title}</p>
                       <p className="text-xs text-gray-400 truncate">{track.artist}</p>

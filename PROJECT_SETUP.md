@@ -1,3 +1,10 @@
+Quick Start Commands:
+View your data: npx prisma studio
+Generate Prisma Client: npx prisma generate
+Create migration: npx prisma migrate dev --name <name>
+Seed database: pnpm run seed
+Start dev server: pnpm dev
+
 # Project Setup & Documentation
 
 This document provides a comprehensive guide to setting up, installing, and running the **my-app** project.
