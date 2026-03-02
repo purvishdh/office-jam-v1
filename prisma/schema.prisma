@@ -1,0 +1,110 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id
+  username  String   @unique
+  avatar    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  rooms         Room[]
+  participants  Participant[]
+  queueItems    QueueItem[]
+  activities    Activity[]
+
+  @@map("users")
+}
+
+model Room {
+  id            String   @id @default(cuid())
+  name          String
+  description   String?
+  isPublic      Boolean  @default(true)
+  isFocusMode   Boolean  @default(false)
+  maxParticipants Int    @default(10)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  ownerId      String
+  owner        User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  
+  currentTrackId String?
+  currentTrack   Track?  @relation("CurrentTrack", fields: [currentTrackId], references: [id])
+  
+  participants Participant[]
+  queueItems   QueueItem[]
+  activities   Activity[]
+
+  @@map("rooms")
+}
+
+model Track {
+  id          String   @id @default(cuid())
+  title       String
+  artist      String?
+  thumbnail   String?
+  duration    Int?
+  videoId     String   @unique
+  provider    String   @default("youtube")
+  createdAt   DateTime @default(now())
+
+  currentInRooms Room[] @relation("CurrentTrack")
+  queueItems       QueueItem[]
+
+  @@map("tracks")
+}
+
+model Participant {
+  id         String   @id @default(cuid())
+  joinedAt   DateTime @default(now())
+  isPlaying  Boolean  @default(false)
+  lastSeen   DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  roomId String
+  room   Room   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roomId])
+  @@map("participants")
+}
+
+model QueueItem {
+  id        Int      @id @default(autoincrement())
+  addedAt   DateTime @default(now())
+  position  Int
+
+  trackId String
+  track   Track   @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  roomId String
+  room   Room   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  addedBy String
+  user   User   @relation(fields: [addedBy], references: [id])
+
+  @@unique([roomId, position])
+  @@map("queue_items")
+}
+
+model Activity {
+  id        String   @id @default(cuid())
+  type      String   // "join", "leave", "add_track", "play", "pause"
+  message   String?
+  metadata  String?  // JSON string for additional data
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  roomId String
+  room   Room   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@map("activities")
+}
