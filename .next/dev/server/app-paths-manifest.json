@@ -1,0 +1,6 @@
+{
+  "/api/rooms/activities/route": "app/api/rooms/activities/route.js",
+  "/api/rooms/route": "app/api/rooms/route.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/page": "app/page.js"
+}
